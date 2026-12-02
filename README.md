@@ -1,30 +1,71 @@
-# 岁序
+# 岁序（Suixu）
 
-岁序是一款基于 PyQt6 的 Windows 桌面日历与效率工具，支持农历、日程、考勤、天气、专注和月度回顾。主窗体默认固定为 460 × 620 像素；打开侧栏时，侧栏显示在主窗体右侧。
+岁序是一款面向 Windows 的本地优先桌面日历与效率工具。基于 PyQt6 构建，支持月、周、年日历，农历与节假日、日程提醒、重要日子、考勤、番茄专注、心情记录、壁纸主题和月度回顾。
 
-## 功能
+<p align="center">
+  <img src="assets/app.png" alt="岁序应用图标" width="160">
+</p>
 
-- **日历视图**：月、周、年视图；周视图为 6:00–24:00 时间轴，日程按时间落块，可拖动新建（松手后块内输入标题）、移动和调整时长，重叠日程自动分列，双击日程块打开编辑；展示农历、节假日、重要日子和日程标记，可快速跳转到今天。
-- **重要日子倒数**：侧栏卡片用倒数环展示最近的重要日子，支持置顶、自动/手选强调色、周年计数（第 N 周年）和点击跳转；公历与农历重要日子在日历格内用不同颜色标记。
-- **日程管理**：添加和管理日程，在日历中查看日程标记，并接收日程提醒；选中日程后可一键开始专注，专注记录会关联该日程。
-- **专注与日程联动**：日程面板的「专注」按钮或右键菜单直接开始倒计时，目标自动填入日程标题，完成后写入专注记录。
-- **壁纸与主题**：为整个主窗口设置壁纸（顶栏、日历、侧栏与底部共享同一张底图），支持多图循环播放和文字遮罩；支持浅色、深色、樱花等主题。
-- **全局搜索**：`Ctrl+K` 搜索所有日程、重要日子、心情和常用操作，回车直接跳转。
-- **心情日历**：月视图日期格显示心情 emoji，周视图日期头显示当天 emoji，年视图月份标题显示当月心情计数、悬停日期可看当天心情；保存后即时刷新。
-- **数据安全**：完整备份 / 恢复配置、日程、心情、专注、考勤和壁纸，并在恢复前自动创建快照；默认每天自动备份一次数据（不含壁纸）、保留最近 7 份，启动时检查 JSON 数据完整性。
-- **天气与快捷侧栏**：查看所选城市的天气和湿度，以及每日一言、今日状态和常用操作；重要日子与今日灵感默认折叠，回顾/设置固定在侧栏底部。
-- **考勤**：上班 / 下班拆成两个按钮，按当日状态自动启用（已打过或过截止时间会禁用并说明原因）；侧栏显示本周出勤摘要，点「统计」查看周 / 月明细。可选自动打卡，自动打卡仅在应用运行期间生效，不补记启动前错过的时间。
-- **效率工具**：番茄钟（目标、最近 7 天统计）、每日心情记录、久坐休息和喝水提醒。
-- **月度 / 年度回顾**：汇总专注次数与时长、出勤天数、心情分布、日程完成和周期内重要日子，随时切换月/年。
-- **桌面集成**：系统托盘、快捷键、窗口位置记忆、开机启动和自动更新。
+> 当前版本：**3.0.1**
 
-## 环境要求
+> 运行平台：**Windows 10 / 11**
+
+> 项目语言：**Python 3.11+**
+
+[![CI](https://github.com/limvict/SuiXu/actions/workflows/ci.yml/badge.svg)](https://github.com/limvict/SuiXu/actions/workflows/ci.yml)
+[![Build & Release](https://github.com/limvict/SuiXu/actions/workflows/release.yml/badge.svg)](https://github.com/limvict/SuiXu/actions/workflows/release.yml)
+
+## 核心功能
+
+### 日历与日程
+
+- 月、周、年视图，支持快速切换到今天
+- 公历、农历、节假日、重要日子与心情标记
+- 在周视图中通过拖拽创建、移动和调整日程时间
+- 日程编辑、删除、提醒和重叠自动分列
+- `Ctrl+K` 打开全局搜索，可搜索日程、重要日子、心情和常用操作
+
+### 重要日子与提醒
+
+- 管理公历或农历重要日子，并显示距离下一次事件的天数
+- 支持置顶、强调色、周年计数和回到日历日期
+- 日程到期提醒、久坐提醒、喝水提醒和番茄专注提醒
+
+### 考勤与效率
+
+- 上班、下班独立打卡，按当日规则启用或禁用
+- 查看周、月考勤明细和本周出勤摘要
+- 可选自动打卡，仅在应用运行期间生效
+- 番茄钟、专注记录、每日心情和健康提醒
+- 月度或年度回顾专注时长、考勤、心情与日程完成情况
+
+### 个性化与桌面集成
+
+- 浅色、深色、樱花主题
+- 设置壁纸、文字遮罩和多图轮播
+- 系统托盘、全局窗口唤醒、快捷键和窗口位置记忆
+- 支持开机启动和应用内更新
+- 单实例运行：再次启动会唤出已有窗口，不重复创建进程
+
+## 快速开始
+
+### 使用安装包
+
+前往 [GitHub Releases](https://github.com/limvict/SuiXu/releases) 下载最新的：
+
+```text
+Suixu_Setup_<版本号>.exe
+```
+
+运行安装包后即可启动“岁序”。安装程序支持桌面快捷方式和开机启动选项。
+
+### 从源码运行
+
+环境要求：
 
 - Windows
 - Python 3.11 或更高版本
-- 网络功能（天气、节假日数据、每日一言）需要可用的网络连接
-
-## 安装与运行
+- 网络连接（天气、节假日与每日一言等在线功能）
 
 在仓库根目录执行：
 
@@ -32,137 +73,142 @@
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -e ".[dev,build]"
+python -m pip install -e ".[dev]"
 python main.py
 ```
 
-## 测试与检查
+也可以安装开发和打包依赖：
 
 ```powershell
-pytest            # 单元 / 集成测试
-ruff format .     # 统一排版（行长 100）
-ruff check .      # 静态检查
-lint-imports      # 分层依赖契约（需先 pip install -e .）
+python -m pip install -e ".[dev,build]"
 ```
 
-CI 还会执行 `python scripts/check_version.py`（版本号一致性）和 `python scripts/check_i18n.py`（文案键完整性）。
+## 目录结构
 
-## 打包
+```text
+Calendar/
+├── assets/                  图标、主题资源和提示音
+├── build/                   PyInstaller、Inno Setup 和版本资源配置
+├── scripts/                 构建、版本、国际化和图标生成脚本
+├── src/desktop_calendar/
+│   ├── __main__.py          应用启动入口和单实例保护
+│   ├── config/              配置、常量和界面文案
+│   ├── contracts/           事件总线和数据接口
+│   ├── core/                日程、考勤、提醒、农历和重要日子等业务逻辑
+│   ├── infrastructure/      网络、平台能力、日志和更新实现
+│   ├── ui/                  主窗口、主题、控件和对话框
+│   └── utils/               通用工具
+├── tests/                   pytest 自动化测试
+├── main.py                  源码模式启动入口
+└── pyproject.toml           项目、依赖和检查配置
+```
 
-项目使用 PyInstaller 生成单文件程序。安装开发和打包依赖后，在仓库根目录运行：
+## 数据与隐私
+
+应用数据默认保存在：
+
+```text
+%APPDATA%\Suixu\
+```
+
+主要数据包括配置、日程、考勤、心情、专注记录、缓存和壁纸设置。首次启动会尝试从旧目录 `MyCalendarApp` 迁移数据。
+
+- 数据写入使用原子 JSON 写入，降低写入中断造成损坏的风险
+- 默认每天自动备份一次应用数据，保留最近 7 份
+- 恢复备份前会创建当前状态快照
+- 启动时会检查 JSON 数据完整性
+- 天气、节假日和每日一言等在线功能可能访问相应网络服务
+
+数据文件中设置了只读保护以减少意外手工修改。普通使用无需直接编辑；需要完整重置时可删除对应文件，应用会重新生成默认数据。
+
+## 开发与测试
+
+格式化和静态检查：
 
 ```powershell
+ruff format --check .
+ruff check .
+lint-imports
+```
+
+运行测试：
+
+```powershell
+pytest -v
+```
+
+Linux 环境下运行 Qt 测试可使用：
+
+```powershell
+QT_QPA_PLATFORM=offscreen PYTHONUTF8=1 pytest -v
+```
+
+仓库还提供以下一致性检查：
+
+```powershell
+python scripts/check_version.py
+python scripts/check_i18n.py
+```
+
+CI 会在 Ubuntu 和 Windows 上执行格式、Lint、依赖分层、国际化、版本一致性和测试检查。
+
+## 构建与打包
+
+### 生成独立可执行文件
+
+安装打包依赖后运行：
+
+```powershell
+python -m pip install -e ".[build]"
 python -m PyInstaller --noconfirm --clean --distpath release build/app.spec
 ```
 
-生成的程序位于 `release/Suixu.exe`。该包包含 Qt WebEngine，文件体积会明显大于不含网页引擎的桌面应用。
+产物位于：
 
-如需构建正式安装包，需安装 Inno Setup 6.3 或更高版本，并运行：
-
-```powershell
-python scripts/build.py <版本号>
+```text
+release\Suixu.exe
 ```
 
-例如 `python scripts/build.py 3.1.1`。该脚本会同步项目版本号、构建程序和安装包，并执行发布产物校验；请在干净的发布工作区中运行。
+该程序包含 Qt WebEngine 等运行组件，因此体积可能明显大于普通桌面应用。
 
-## 更新机制
+### 生成 Windows 安装包
 
-- **检测**：打包版启动 5 秒后拉取 `version.json`。先请求 GitHub 主地址，失败后依次尝试 `ghproxy` 镜像（`UPDATE_MANIFEST_MIRROR_PREFIXES`），全部失败才记一条 warning 并放弃本次检测——不会因为 GitHub 不可达而静默失效。
-- **手动检测**：设置 →「更新」→「检查更新」，或托盘右键菜单「检查更新」。立即重试并直接反馈结果（已是最新 / 失败原因），不受启动检测失败的影响。
-- **安装**：下载安装包 → 校验 sha256 → 以 `/VERYSILENT` 静默启动 Inno Setup 安装器。安装器先结束旧进程树并等待 AppMutex 释放，再比对注册表中的已装版本：旧版本直接升级、同版本询问是否重装、更高版本需显式确认（静默调用直接拒绝降级）。
-- **跳过版本**：在更新提示里选「忽略此版本」会写入 `update_skipped_version`，同版本不再打扰。
-- **清单只读**：`release/version.json` 是发布产物，生成时由 `patch_updater.py --manifest` 标记为只读；客户端与 `check_version.py` 只读校验、不回写。字段用正则严格校验——`version` 必须 `X.Y.Z`、`sha256` 必须 64 位十六进制、`download_url`/镜像必须是 https 且不含空白与引号；任何一项不合规就整体拒绝本次更新，而不是就地修正。
+需要安装 [Inno Setup 6.3+](https://jrsoftware.org/isdl.php)，并确保 `ISCC.exe` 可通过 `PATH` 或默认安装位置找到。
 
-## 数据文件
+```powershell
+python scripts/build.py 3.0.2
+```
 
-应用数据保存在 `%APPDATA%\Suixu\`，首次启动会自动从旧的 `MyCalendarApp` 目录迁移：
+构建脚本会同步版本号、生成可执行文件、编译安装包、生成更新清单并校验产物。生成的文件位于：
 
-`config.json`、`schedules.json`、`attendance.json`、`moods.json`、`focus_log.json`、`holiday_cache.json`、`weather_cache.json`
+```text
+release\Suixu_Setup_<版本号>.exe
+release\version.json
+```
 
-这些文件**写入后即被标记为只读**：程序每次落盘前自动解锁、写完重新置只读，用户直接编辑会被系统拒绝，避免手改造成数据损坏或字段漂移。需要手动查看没有问题；需要彻底重置时删除对应文件即可（只读属性不阻止删除），或先清除只读属性再改。
+发布时应上传安装包和 `version.json`；裸 `Suixu.exe` 不作为发布资产。
 
-新增应用数据文件时统一走 `atomic_write_json(path, data, protect=True)`；用户可编辑的导出路径（设置导出、重要日子备份）用默认的 `protect=False`。
+## 图标资源
 
-## 应用图标
+应用图标为主题感知资源，浅色、深色和樱花主题使用不同配色。
 
-一枚「日历卡」：圆角页面 + 顶部色带 + 两个装订环，页面正中是日期数字 `15`，色带右上角一枚弯月点出「农历」。几何只有一套，三套配色跟随主题切换（`light` / `dark` / `sakura`），只换颜色不换结构，所以在任意主题下都是同一个图标。
-
-| 文件 | 用途 |
-| --- | --- |
-| `assets/<theme>/icon_<name>.png` | 256×256 预览 / 高分屏缩放 |
-| `assets/<theme>/theme_{16,32,48}.ico` | 单尺寸，兼容旧调用 |
-| `assets/<theme>/theme_256x256.ico` | 多尺寸（16–256），任务栏与 Alt+Tab 各档都清晰 |
-| `assets/app.ico` | `IconManager` 终极兜底 + PyInstaller `icon=` + Inno Setup `SetupIconFile` |
-| `assets/app.png` | 512×512 高清图（文档 / 商店） |
-
-图标由脚本生成，改配色或形状后重新跑一次即可（需要 Pillow，已在 dev 依赖里）：
+修改图标后运行：
 
 ```powershell
 python scripts/make_icons.py
 ```
 
-`tests/test_icons.py` 用标准库校验 ICO 内含尺寸、PNG 为 256 带 alpha、以及 `IconManager` 映射的文件全部存在，防止换图后出现"打包没图标"的回归。
+该脚本需要 Pillow，并会生成 `assets/app.ico`、应用预览图及各主题尺寸图标。
 
-## 项目结构
+## 架构约定
 
-```text
-src/desktop_calendar/
-├── __main__.py           启动流程：单实例、日志、异常兜底
-├── config/
-│   ├── constants.py      默认主题、尺寸常量
-│   ├── translations.py   界面文案（i18n 字典）
-│   └── manager/          配置层：storage（原子写/缓存）、normalize、ConfigManager
-├── contracts/            事件总线与数据契约（不依赖 Qt 视图）
-├── core/
-│   ├── attendance/       考勤：models（结构体）、rules（规则）、store（持久化）
-│   ├── important_days/   重要日子：normalize（归一化）、recurrence（下次日期）、index（索引表）
-│   ├── reminder_rules.py 提醒规则：配置读取、下次时间戳、命中签名（纯逻辑）
-│   └── ...               日程、提醒调度、番茄钟、心情、农历
-├── infrastructure/
-│   ├── network/
-│   │   ├── weather_source/  天气：codes（代码表）、parsing（解析）、source（请求+缓存）
-│   │   ├── holiday_parsing.py  节假日多种源格式 → {date: kind}
-│   │   ├── update_*.py      更新：检查、下载、文件操作（files）、重试判定（retry）、异常（errors）
-│   │   └── ...              每日一言
-│   └── platform/         Windows 平台能力（DWM 阴影、开机启动）
-├── ui/
-│   ├── main_window/      主窗口：组合根 + 按职责拆分的 mixin
-│   ├── theme/            主题装配层（metrics 数据声明 + bundle 装配 + manager 切换）
-│   │   └── qss/          QSS 规则，按界面区域分包
-│   ├── dialogs/          对话框（重要日子三个弹窗再拆成子包）
-│   ├── calendar_views/   周 / 年视图
-│   ├── widgets/          可复用控件（天气卡、重要日子卡片、侧栏信息、省略标签等）
-│   ├── controllers/      与窗口解耦的 UI 控制器（设置、更新、窗口状态）
-│   └── panel/            日程面板
-├── utils/                通用工具：路径、日志、类型归一化
-assets/                   应用图标（三套主题）、音频和主题资源
-build/                    PyInstaller 与安装程序配置
-scripts/                  构建、版本、i18n 检查与图标生成脚本
-tests/                    自动化测试
-```
+- 依赖方向：`__main__` → `ui` → `core` / `infrastructure` → `contracts` → `config` → `utils`
+- 分层规则由 `pyproject.toml` 中的 import-linter 合约约束
+- 主窗口按布局、导航、样式、状态、考勤和事件等职责拆分 mixin
+- 界面文案集中在 `src/desktop_calendar/config/translations.py`
+- 新增文案后运行 `python scripts/check_i18n.py`
+- 新增可持久化数据时优先复用原子 JSON 写入逻辑
 
-## 代码组织约定
+## 许可证
 
-**分层。** 依赖方向自上而下：`__main__` → `ui` → `core` / `infrastructure` → `contracts` → `config` → `utils`。`pyproject.toml` 里的 import-linter 契约会拦截反向依赖；新增模块时若必须破例，请像既有契约那样写明原因，而不是放宽全局规则。
-
-**主窗口。** `ui/main_window/` 是组合根：`window.py` 里的 `MainWindow` 只负责组装和生命周期，具体能力分散在同级 mixin 中，新增逻辑时先判断它属于哪一类：
-
-| 模块 | 职责 |
-| --- | --- |
-| `layout.py` | 控件搭建、快捷键、尺寸与阴影 |
-| `styling.py` | 主题与 QSS 刷新 |
-| `screen.py` | 多屏与缩放适配 |
-| `sidebar.py` | 快捷侧栏显隐 |
-| `navigation.py` | 月 / 周 / 年视图导航与标题 |
-| `status.py` | 信息栏、日程标记、心情与专注状态 |
-| `attendance.py` | 考勤菜单与打卡交互 |
-| `actions.py` | 日程、番茄钟、音乐等对话框入口 |
-| `events.py` | 事件总线订阅与分发 |
-
-**主题与样式。** 界面代码不写裸样式，统一走 `ThemeBundle`；QSS 规则放在 `ui/theme/qss/` 对应区域的文件里，由 `qss/__init__.py` 汇总导出，调用方仍用 `qss.xxx(r)`。
-
-**文案。** 界面文案集中在 `config/translations.py`，通过 `tr()` 读取；新增或改名后运行 `python scripts/check_i18n.py`，确保键在两种语言里都齐全。
-
-**大方法。** 对话框和主窗口的界面搭建按"区块"拆成私有 `_build_*` 方法：`MainWindow.build_ui` 只剩编排（`_build_shell` / `_build_top_bar` / `_build_calendar_panel` / `_build_sidebar_cards` / `_finish_layout`），`SettingDialog.__init__` 与 `AttendanceDialog.__init__` 同理。新增界面区块时照此追加，不要在 `__init__` 里继续堆控件。
-
-**排版。** 由 `ruff format` 统一（行长 100，`# coding: utf-8` 头保留）；import 顺序由 `ruff check --fix` 的 isort 规则维护。提交前跑一遍测试、格式和契约检查即可。
+当前仓库尚未包含许可证文件，因此未公开声明具体开源许可证。

@@ -209,7 +209,7 @@ class OpenMeteoSource(QObject):
         req = QNetworkRequest(url)
         req.setTransferTimeout(_REQUEST_TIMEOUT_MS)
         if provider == "met_no":
-            req.setRawHeader(b"User-Agent", b"Suixu/3.0.5 (https://github.com/limvict/Calendar)")
+            req.setRawHeader(b"User-Agent", b"Suixu/3.0.5 (https://github.com/limvict/SuiXu)")
         reply = self._nam.get(req)
         reply.finished.connect(
             lambda: self._on_reply(

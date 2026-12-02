@@ -197,7 +197,7 @@ def write_manifest(ver: str) -> None:
             "env GITHUB_REPOSITORY is empty or malformed and "
             "DOWNLOAD_BASE_URL is not set; refusing to write manifest "
             "with a placeholder download_url. Set GITHUB_REPOSITORY "
-            "(e.g. limvict/Calendar) or DOWNLOAD_BASE_URL."
+            "(e.g. limvict/SuiXu) or DOWNLOAD_BASE_URL."
         )
 
     urls = _resolve_download_urls(ver, repo)

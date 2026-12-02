@@ -85,7 +85,7 @@ class TestManifestUrls:
         from desktop_calendar.infrastructure.network import update_checker as uc
 
         assert uc.UPDATE_MANIFEST_URL == (
-            "https://github.com/limvict/Calendar/releases/latest/download/version.json"
+            "https://github.com/limvict/SuiXu/releases/latest/download/version.json"
         )
         assert "MyCalendar" not in uc.UPDATE_MANIFEST_URL
         assert "https://mirror.ghproxy.com/" not in uc.UPDATE_MANIFEST_MIRROR_PREFIXES

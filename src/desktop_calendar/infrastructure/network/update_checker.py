@@ -17,7 +17,7 @@ logger = get_logger()
 
 # 仓库地址只在这里维护：GitHub 上的 owner/repo 一旦改名，清单地址和
 # 镜像前缀会一起失配（表现为全部地址 404），改这一处即可。
-UPDATE_REPO = "limvict/Calendar"
+UPDATE_REPO = "limvict/SuiXu"
 UPDATE_MANIFEST_URL = f"https://github.com/{UPDATE_REPO}/releases/latest/download/version.json"
 # GitHub 在部分网络（尤其国内）不可达；安装包下载已在 release.yml 配了
 # ghproxy 镜像，清单也走同一批前缀，否则会出现"下载有镜像、检测却静默失败"。
